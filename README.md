@@ -1,2 +1,11 @@
---ntitle: spy-game-botnsdk: dockernemoji: ???ncolorFrom: bluencolorTo: greennapp_port: 7860n--n
+---
+title: spy-game-bot
+emoji: 🕵️
+colorFrom: blue
+colorTo: green
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 Telegram Spy Game Bot
