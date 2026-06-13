@@ -1,9 +1,15 @@
+# Файл: config.py
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+# Завантажуємо .env лише якщо він існує локально (на комп'ютері)
+# На Render файл .env відсутній, тому load_dotenv() там не потрібен
+if os.path.exists(".env"):
+    load_dotenv()
 
-BOT_TOKEN: str = os.getenv("BOT_TOKEN", "")
+# Беремо токен прямо із системи (Render Environment).
+# Якщо його там немає — повертаємо None, щоб спрацювала перевірка нижче.
+BOT_TOKEN: str = os.getenv("BOT_TOKEN")
 
 if not BOT_TOKEN:
     raise ValueError("BOT_TOKEN не знайдено! Створіть .env файл з BOT_TOKEN=ваш_токен")
