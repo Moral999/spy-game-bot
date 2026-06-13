@@ -12,8 +12,6 @@ import asyncio
 import logging
 from aiogram import Bot, Dispatcher
 from aiogram.types import BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats
-# Імпортуємо клас сесії для налаштування проксі
-from aiogram.client.session.aiohttp import AiohttpSession
 
 # Тепер ці імпорти виконаються без помилок, бо Python вже знає правильні шляхи
 from config import BOT_TOKEN
@@ -30,7 +28,7 @@ async def set_bot_commands(bot: Bot) -> None:
     private_commands = [
         BotCommand(command="start", description="🚀 Запустити бота"),
         BotCommand(command="help", description="📖 Правила гри та допомога"),
-        BotCommand(command="admin", description="⚙️ Admin-панель (тільки для admінів)")
+        BotCommand(command="admin", description="⚙️ Admin-панель (тільки для адмінів)")
     ]
 
     group_commands = [
@@ -51,15 +49,8 @@ async def main():
     # Перевіряємо та створюємо структуру user_data.json, якщо файлу немає
     init_json()
 
-    # Автоматично підтягуємо внутрішній або системний проксі Hugging Face для обходу блокувань Telegram API
-    hf_proxy = os.getenv("http_proxy") or os.getenv("HTTP_PROXY") or "http://proxy.server:3128"
-    logging.info(f"Використовується проксі для Telegram: {hf_proxy}")
-
-    # Створюємо сесію з динамічним проксі
-    session = AiohttpSession(proxy=hf_proxy)
-
-    # Створюємо екземпляр бота з підтримкою проксі та диспетчер
-    bot = Bot(token=BOT_TOKEN, session=session)
+    # Створюємо чистий екземпляр бота (без проксі) та диспетчер
+    bot = Bot(token=BOT_TOKEN)
     dp = Dispatcher()
 
     # ПІДКЛЮЧАЄМО РОУТЕРИ
