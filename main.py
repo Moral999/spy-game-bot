@@ -30,7 +30,7 @@ async def set_bot_commands(bot: Bot) -> None:
     private_commands = [
         BotCommand(command="start", description="🚀 Запустити бота"),
         BotCommand(command="help", description="📖 Правила гри та допомога"),
-        BotCommand(command="admin", description="⚙️ Admin-панель (тільки для адмінів)")
+        BotCommand(command="admin", description="⚙️ Admin-панель (тільки для admінів)")
     ]
 
     group_commands = [
@@ -51,9 +51,12 @@ async def main():
     # Перевіряємо та створюємо структуру user_data.json, якщо файлу немає
     init_json()
 
-    # Налаштовуємо проксі-сесію для обходу обмежень безкоштовних серверів Hugging Face
-    # Використовуємо надійний публічний проксі для Telegram API
-    session = AiohttpSession(proxy="http://144.217.101.245:3128")
+    # Автоматично підтягуємо внутрішній або системний проксі Hugging Face для обходу блокувань Telegram API
+    hf_proxy = os.getenv("http_proxy") or os.getenv("HTTP_PROXY") or "http://proxy.server:3128"
+    logging.info(f"Використовується проксі для Telegram: {hf_proxy}")
+
+    # Створюємо сесію з динамічним проксі
+    session = AiohttpSession(proxy=hf_proxy)
 
     # Створюємо екземпляр бота з підтримкою проксі та диспетчер
     bot = Bot(token=BOT_TOKEN, session=session)
